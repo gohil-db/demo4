@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>INDUSUPPLY Pro | Industrial Hub with Product Details & Cart</title>
+  <!-- Google Fonts & Font Awesome 6 -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f1f5f9;
+      color: #0a2a3b;
+    }
+
+    /* HEADER & NAV */
+    header {
+      background: #0a2a3b;
+      color: white;
+      padding: 0.8rem 2rem;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 10px 25px -5px rgba(0,0,0,0.1);
+    }
+    .header-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+    .logo h1 {
+      font-size: 1.9rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #fff, #f5b042);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .logo p {
+      font-size: 0.7rem;
+      letter-spacing: 1px;
+      opacity: 0.8;
+    }
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+    .nav-links li {
+      cursor: pointer;
+      font-weight: 600;
+      transition: 0.2s;
+      padding: 0.5rem 0;
+      border-bottom: 2px solid transparent;
+    }
+    .nav-links li:hover, .nav-links li.active-nav {
+      border-bottom-color: #f5a623;
+      color: #f5b85b;
+    }
+    .cart-icon {
+      position: relative;
+      cursor: pointer;
+      font-size: 1.5rem;
+      background: #1f4e6e;
+      padding: 8px 14px;
+      border-radius: 40px;
+      transition: 0.2s;
+    }
+    .cart-icon:hover {
+      background: #f5a623;
+      color: #0a2a3b;
+    }
+    .cart-count {
+      position: absolute;
+      top: -8px;
+      right: -6px;
+      background: #e67e22;
+      color: white;
+      font-size: 0.7rem;
+      font-weight: bold;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    /* PAGE SYSTEM */
+    .page {
+      display: none;
+      animation: fadeUp 0.3s ease;
+    }
+    .page.active-page {
+      display: block;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(12px);}
+      to { opacity: 1; transform: translateY(0);}
+    }
+    .container {
+      max-width: 1400px;
+      margin: 2rem auto;
+      padding: 0 2rem;
+    }
+    /* HERO */
+    .hero {
+      background: linear-gradient(115deg, #0f3b4f 0%, #1f5e7a 100%), url('https://placehold.co/1600x500/2c5f7a/white?text=Industrial+Solutions');
+      background-blend-mode: overlay;
+      background-size: cover;
+      border-radius: 32px;
+      padding: 3rem;
+      color: white;
+      margin-bottom: 2.5rem;
+      box-shadow: 0 20px 30px -12px rgba(0,0,0,0.2);
+    }
+    .btn {
+      background: #f5a623;
+      border: none;
+      padding: 0.8rem 2rem;
+      font-weight: 700;
+      border-radius: 40px;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-size: 1rem;
+      color: #0a2a3b;
+    }
+    .btn-outline {
+      background: transparent;
+      border: 2px solid #f5a623;
+      color: #f5a623;
+    }
+    .btn-outline:hover {
+      background: #f5a623;
+      color: #0a2a3b;
+    }
+    .section-title {
+      font-size: 2rem;
+      font-weight: 700;
+      margin: 2rem 0 1.5rem 0;
+      border-left: 6px solid #f5a623;
+      padding-left: 1.2rem;
+    }
+    /* CARDS */
+    .products-grid, .categories-grid, .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+    .card {
+      background: white;
+      border-radius: 28px;
+      padding: 1.5rem;
+      transition: 0.25s;
+      box-shadow: 0 12px 24px rgba(0,0,0,0.05);
+      text-align: center;
+      cursor: pointer;
+    }
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 24px 36px rgba(0,0,0,0.1);
+    }
+    .product-img {
+      background: #eef2fa;
+      height: 140px;
+      border-radius: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      color: #1f6e8c;
+    }
+    .price {
+      font-weight: 800;
+      font-size: 1.4rem;
+      color: #e67e22;
+      margin: 0.5rem 0;
+    }
+    .add-to-cart {
+      background: #0a2a3b;
+      color: white;
+      border: none;
+      padding: 0.6rem 1.2rem;
+      border-radius: 40px;
+      font-weight: 600;
+      margin-top: 0.8rem;
+      cursor: pointer;
+      width: 100%;
+      transition: 0.2s;
+    }
+    .add-to-cart:hover {
+      background: #f5a623;
+      color: #0a2a3b;
+    }
+    /* Product Detail Modal (popup style) */
+    .detail-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.75);
+      backdrop-filter: blur(6px);
+      z-index: 2000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      visibility: hidden;
+      opacity: 0;
+      transition: 0.2s;
+    }
+    .detail-overlay.active {
+      visibility: visible;
+      opacity: 1;
+    }
+    .detail-card {
+      background: white;
+      max-width: 550px;
+      width: 90%;
+      border-radius: 40px;
+      padding: 2rem;
+      position: relative;
+      animation: scaleIn 0.25s;
+      box-shadow: 0 30px 50px rgba(0,0,0,0.3);
+    }
+    @keyframes scaleIn {
+      from { transform: scale(0.95); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+    .close-detail {
+      position: absolute;
+      right: 20px;
+      top: 20px;
+      font-size: 1.8rem;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: #888;
+    }
+    .detail-icon {
+      font-size: 4rem;
+      color: #1f6e8c;
+      margin-bottom: 1rem;
+      text-align: center;
+    }
+    /* CART SIDEBAR */
+    .cart-overlay {
+      position: fixed;
+      top: 0;
+      right: -450px;
+      width: 420px;
+      height: 100%;
+      background: white;
+      z-index: 2100;
+      box-shadow: -8px 0 30px rgba(0,0,0,0.2);
+      transition: right 0.3s ease;
+      display: flex;
+      flex-direction: column;
+    }
+    .cart-overlay.open {
+      right: 0;
+    }
+    .cart-header {
+      background: #0a2a3b;
+      color: white;
+      padding: 1.5rem;
+      display: flex;
+      justify-content: space-between;
+    }
+    .cart-items {
+      flex: 1;
+      overflow-y: auto;
+      padding: 1rem;
+    }
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+      border-bottom: 1px solid #eee;
+      padding-bottom: 0.8rem;
+    }
+    .cart-total {
+      padding: 1rem;
+      font-weight: bold;
+      font-size: 1.2rem;
+      border-top: 2px solid #f0f0f0;
+    }
+    .checkout-btn {
+      background: #f5a623;
+      width: 90%;
+      margin: 1rem auto;
+      border: none;
+      padding: 0.8rem;
+      border-radius: 40px;
+      font-weight: bold;
+    }
+    input, textarea {
+      width: 100%;
+      padding: 0.9rem;
+      border-radius: 30px;
+      border: 1px solid #ccc;
+      margin-bottom: 1rem;
+    }
+    footer {
+      background: #0a2a3b;
+      text-align: center;
+      padding: 2rem;
+      margin-top: 3rem;
+      color: #bfd7e5;
+    }
+    @media (max-width: 780px) {
+      .cart-overlay { width: 100%; right: -100%; }
+    }
+    .badge-cat {
+      background: #1f6e8c;
+      display: inline-block;
+      padding: 0.2rem 1rem;
+      border-radius: 40px;
+      color: white;
+      font-size: 0.7rem;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-container">
+    <div class="logo">
+      <h1><i class="fas fa-industry"></i> INDUSUPPLY</h1>
+      <p>Precision · Reliability · Speed</p>
+    </div>
+    <ul class="nav-links">
+      <li data-page="home" class="active-nav">🏭 Home</li>
+      <li data-page="about">📘 About</li>
+      <li data-page="products">🔧 Products</li>
+      <li data-page="categories">🗂️ Categories</li>
+      <li data-page="contact">📞 Contact</li>
+    </ul>
+    <div class="cart-icon" id="cartIcon">
+      <i class="fas fa-shopping-cart"></i>
+      <span class="cart-count" id="cartCount">0</span>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <!-- HOME PAGE -->
+  <div id="home-page" class="page active-page">
+    <div class="hero">
+      <h2 style="font-size:2.5rem;">Industrial Supply <br>Engineered for Excellence</h2>
+      <p style="margin:1rem 0 1.5rem;">10,000+ high-grade components | Same-day dispatch | 24/7 support</p>
+      <button class="btn" id="homeExploreBtn">Explore Catalog →</button>
+    </div>
+    <div class="section-title">Why IndusSupply</div>
+    <div class="stats-grid">
+      <div class="card"><i class="fas fa-truck-fast fa-2x" style="color:#f5a623;"></i><h3>Rapid Logistics</h3><p>Global warehouses</p></div>
+      <div class="card"><i class="fas fa-certificate fa-2x" style="color:#f5a623;"></i><h3>ISO 9001:2025</h3><p>Certified quality</p></div>
+      <div class="card"><i class="fas fa-headset fa-2x" style="color:#f5a623;"></i><h3>Expert Support</h3><p>Engineer assistance</p></div>
+      <div class="card"><i class="fas fa-chart-line fa-2x" style="color:#f5a623;"></i><h3>98% Retention</h3><p>Trusted globally</p></div>
+    </div>
+    <div class="section-title">🔥 Featured Products</div>
+    <div class="products-grid" id="featuredGrid"></div>
+  </div>
+
+  <!-- ABOUT PAGE -->
+  <div id="about-page" class="page">
+    <div class="section-title">About IndusSupply</div>
+    <div class="card" style="text-align:left;"><p>Founded in 2008, INDUSUPPLY is a premier industrial MRO and heavy equipment supplier. We serve automotive, energy, construction and automation sectors with genuine components and expert logistics.</p><br><p><strong>📍 15 warehouses | 🔧 20,000+ SKUs | 🌍 Export to 45+ countries</strong></p></div>
+    <div class="section-title">Leadership</div>
+    <div class="stats-grid">
+      <div class="card"><i class="fas fa-user-tie fa-2x"></i><h3>Olivia Chen</h3><p>CEO, 25y industry</p></div>
+      <div class="card"><i class="fas fa-microchip fa-2x"></i><h3>Mark Rivera</h3><p>CTO, Automation</p></div>
+      <div class="card"><i class="fas fa-chart-simple fa-2x"></i><h3>Linda Park</h3><p>Supply Chain Director</p></div>
+    </div>
+  </div>
+
+  <!-- PRODUCTS PAGE (All products) -->
+  <div id="products-page" class="page">
+    <div class="section-title">📦 Complete Industrial Catalog</div>
+    <div class="products-grid" id="allProductsGrid"></div>
+  </div>
+
+  <!-- CATEGORIES PAGE -->
+  <div id="categories-page" class="page">
+    <div class="section-title">📂 Browse by Category</div>
+    <div class="categories-grid" id="categoriesGrid"></div>
+  </div>
+
+  <!-- CONTACT PAGE -->
+  <div id="contact-page" class="page">
+    <div class="section-title">📬 Request a Quote</div>
+    <div class="card" style="padding:2rem;">
+      <form id="contactForm">
+        <input type="text" id="conName" placeholder="Full name *" required>
+        <input type="email" id="conEmail" placeholder="Email *" required>
+        <input type="text" id="conCompany" placeholder="Company">
+        <textarea rows="4" id="conMsg" placeholder="Tell us your industrial requirements..."></textarea>
+        <button type="submit" class="btn">Send Inquiry <i class="fas fa-paper-plane"></i></button>
+        <div id="contactFeedback" style="margin-top:1rem;"></div>
+      </form>
+    </div>
+  </div>
+</main>
+
+<!-- CART SIDEBAR -->
+<div id="cartSidebar" class="cart-overlay">
+  <div class="cart-header">
+    <h3><i class="fas fa-shopping-cart"></i> Shopping Cart</h3>
+    <button class="close-cart" id="closeCartBtn" style="background:none; border:none; font-size:1.8rem; color:white;">&times;</button>
+  </div>
+  <div id="cartItemsContainer" class="cart-items"><div class="empty-cart" style="text-align:center;">Cart empty</div></div>
+  <div id="cartTotalDisplay" class="cart-total">Total: $0.00</div>
+  <button id="checkoutBtn" class="checkout-btn">Proceed to Quote <i class="fas fa-arrow-right"></i></button>
+</div>
+
+<!-- PRODUCT DETAIL MODAL -->
+<div id="detailModal" class="detail-overlay">
+  <div class="detail-card">
+    <button class="close-detail" id="closeDetailBtn">&times;</button>
+    <div id="detailContent" style="text-align:center;">
+      <!-- dynamic product details injected -->
+    </div>
+    <div style="margin-top:1.5rem; display:flex; gap:1rem; justify-content:center;">
+      <button id="detailAddToCartBtn" class="btn" style="background:#0a2a3b; color:white;">Add to Cart</button>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p>© 2025 INDUSUPPLY — Engineered for industry | Authorized global partner</p>
+</footer>
+
+<script>
+  // ---------- PRODUCT DATABASE ----------
+  const products = [
+    { id: 1, name: "Hydraulic Gear Pump P25", category: "Hydraulics", price: 845, featured: true, icon: "fas fa-oil-can", desc: "High-efficiency gear pump, max pressure 250 bar, ideal for industrial machinery.", stock: true, specs: "Flow rate: 25L/min, cast iron body" },
+    { id: 2, name: "AC Motor 7.5kW IE3", category: "Motors", price: 1290, featured: true, icon: "fas fa-microchip", desc: "Premium efficiency motor for conveyors and fans.", specs: "415V, 1500rpm, IP55" },
+    { id: 3, name: "Stainless Ball Valve 2\"", category: "Valves", price: 210, featured: true, icon: "fas fa-water", desc: "304 stainless steel, full port, suitable for high corrosion resistance.", specs: "PN40, lever handle" },
+    { id: 4, name: "Safety Helmet Pro", category: "Safety", price: 45, featured: true, icon: "fas fa-hard-hat", desc: "ANSI Z89.1 certified, 6-point suspension.", specs: "Ventilated, adjustable" },
+    { id: 5, name: "CNC Spindle Kit", category: "Machinery", price: 3200, featured: false, icon: "fas fa-cogs", desc: "High-speed spindle for milling, 24k RPM, ER20 collet.", specs: "3kW, water-cooled" },
+    { id: 6, name: "V-Belt Set A-section", category: "Power Transmission", price: 89, featured: false, icon: "fas fa-circle-notch", desc: "Set of 5 rubber belts, industrial grade.", specs: "A42, heat resistant" },
+    { id: 7, name: "Inverter Welder 400A", category: "Welding", price: 560, featured: false, icon: "fas fa-bolt", desc: "IGBT inverter, dual voltage, heavy duty.", specs: "MMA/TIG, duty cycle 60%" },
+    { id: 8, name: "Rotary Screw Compressor", category: "Compressors", price: 2450, featured: false, icon: "fas fa-fan", desc: "22kW, integrated dryer, silent operation.", specs: "200-300 cfm" },
+    { id: 9, name: "Linear Rail Guide HGH20", category: "Automation", price: 178, featured: false, icon: "fas fa-ruler-combined", desc: "Precision linear motion, carbon steel.", specs: "Length 1000mm, 4 blocks" },
+    { id: 10, name: "Hydraulic Hose 1/2\"", category: "Hydraulics", price: 67, featured: false, icon: "fas fa-hand-peace", desc: "Wire braided, SAE100R2AT.", specs: "Working pressure 215 bar" },
+    { id: 11, name: "PLC Module FX3U", category: "Electronics", price: 399, featured: false, icon: "fas fa-tachometer-alt", desc: "Programmable logic controller, 32 I/O.", specs: "Expandable, high speed" },
+    { id: 12, name: "Anti-Fatigue Mat ESD", category: "Safety", price: 112, featured: false, icon: "fas fa-shoe-prints", desc: "ESD safe, rubber mat for workstations.", specs: "24x36 inches" },
+    { id: 13, name: "Industrial Gearbox", category: "Power Transmission", price: 950, featured: false, icon: "fas fa-cogs", desc: "Helical gearbox, ratio 15:1", specs: "Torque 350Nm" }
+  ];
+
+  const categories = [
+    { name: "Hydraulics", icon: "fas fa-tint", desc: "Pumps, valves, hoses" },
+    { name: "Motors", icon: "fas fa-microchip", desc: "AC/DC, servo drives" },
+    { name: "Safety", icon: "fas fa-shield-alt", desc: "PPE, helmets, mats" },
+    { name: "Power Transmission", icon: "fas fa-cog", desc: "Belts, gearboxes" },
+    { name: "Machinery", icon: "fas fa-tools", desc: "CNC, welding, spindles" },
+    { name: "Automation", icon: "fas fa-robot", desc: "PLCs, guides, sensors" }
+  ];
+
+  // ---------- CART STATE ----------
+  let cart = [];
+
+  function saveCart() { localStorage.setItem('industrialCart', JSON.stringify(cart)); updateCartUI(); }
+  function loadCart() { const stored = localStorage.getItem('industrialCart'); if(stored) { try { cart = JSON.parse(stored); } catch(e) { cart = []; } } else cart = []; updateCartUI(); }
+  function addToCart(productId) {
+    const product = products.find(p => p.id === productId);
+    if (!product) return;
+    const existing = cart.find(i => i.id === productId);
+    if (existing) existing.quantity += 1;
+    else cart.push({ id: product.id, name: product.name, price: product.price, quantity: 1 });
+    saveCart();
+    openCartSidebar();
+  }
+  function removeCartItem(id) { cart = cart.filter(i => i.id !== id); saveCart(); }
+  function updateQuantity(id, delta) {
+    const item = cart.find(i => i.id === id);
+    if (item) { item.quantity += delta; if (item.quantity <= 0) removeCartItem(id); else saveCart(); }
+  }
+  function updateCartUI() {
+    const container = document.getElementById('cartItemsContainer');
+    const totalEl = document.getElementById('cartTotalDisplay');
+    const countSpan = document.getElementById('cartCount');
+    if (!container) return;
+    let total = 0, itemCount = 0;
+    if (cart.length === 0) { container.innerHTML = '<div class="empty-cart" style="text-align:center;">🛒 Cart is empty</div>'; totalEl.innerText = 'Total: $0.00'; if(countSpan) countSpan.innerText = '0'; return; }
+    let html = '';
+    cart.forEach(item => {
+      const subtotal = item.price * item.quantity;
+      total += subtotal; itemCount += item.quantity;
+      html += `<div class="cart-item"><div><strong>${item.name}</strong><br><small>$${item.price} x ${item.quantity}</small></div><div><button class="qty-btn" data-id="${item.id}" data-delta="-1" style="background:#ddd; border:none; border-radius:20px; width:28px;">-</button> <span>${item.quantity}</span> <button class="qty-btn" data-id="${item.id}" data-delta="1" style="background:#ddd; border:none; border-radius:20px; width:28px;">+</button> <button class="remove-item" data-id="${item.id}" style="background:none; border:none; color:#e67e22;"><i class="fas fa-trash"></i></button></div></div>`;
+    });
+    container.innerHTML = html;
+    totalEl.innerText = `Total: $${total.toFixed(2)}`;
+    if(countSpan) countSpan.innerText = itemCount;
+    document.querySelectorAll('.qty-btn').forEach(btn => btn.addEventListener('click', (e) => { const id = parseInt(btn.dataset.id); const delta = parseInt(btn.dataset.delta); updateQuantity(id, delta); }));
+    document.querySelectorAll('.remove-item').forEach(btn => btn.addEventListener('click', (e) => { const id = parseInt(btn.dataset.id); removeCartItem(id); }));
+  }
+  function openCartSidebar() { document.getElementById('cartSidebar').classList.add('open'); }
+  function closeCartSidebar() { document.getElementById('cartSidebar').classList.remove('open'); }
+
+  // ---------- PRODUCT DETAIL MODAL LOGIC ----------
+  let currentDetailProduct = null;
+  function openProductDetail(productId) {
+    const product = products.find(p => p.id === productId);
+    if (!product) return;
+    currentDetailProduct = product;
+    const detailDiv = document.getElementById('detailContent');
+    detailDiv.innerHTML = `
+      <div class="detail-icon"><i class="${product.icon} fa-4x"></i></div>
+      <h2 style="margin:0.5rem 0;">${product.name}</h2>
+      <span class="badge-cat">${product.category}</span>
+      <div class="price" style="margin-top:0.8rem;">$${product.price.toLocaleString()}</div>
+      <p style="margin:1rem 0; line-height:1.4;">${product.desc || "High-quality industrial component, engineered for durability and performance."}</p>
+      <p><strong>📐 Specifications:</strong> ${product.specs || "Premium grade, certified according to international standards."}</p>
+      <p><strong>✅ Availability:</strong> ${product.stock ? "In Stock · Ready to ship" : "Call for lead time"}</p>
+    `;
+    document.getElementById('detailModal').classList.add('active');
+    const detailAddBtn = document.getElementById('detailAddToCartBtn');
+    detailAddBtn.onclick = () => { addToCart(product.id); alert(`🛒 ${product.name} added to cart!`); };
+  }
+  function closeDetailModal() { document.getElementById('detailModal').classList.remove('active'); currentDetailProduct = null; }
+
+  // ---------- RENDER PRODUCT GRIDS (with click on card for detail) ----------
+  function renderProductsGrid(containerId, productArray) {
+    const container = document.getElementById(containerId);
+    if(!container) return;
+    if(productArray.length===0){ container.innerHTML = '<div class="card">No products</div>'; return; }
+    let html = '';
+    productArray.forEach(p => {
+      html += `
+        <div class="card" data-prod-id="${p.id}">
+          <div class="product-img"><i class="${p.icon} fa-3x"></i></div>
+          <h3>${p.name}</h3>
+          <p style="color:#2c5f7a;">${p.category}</p>
+          <div class="price">$${p.price.toLocaleString()}</div>
+          <button class="add-to-cart" data-id="${p.id}"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+        </div>
+      `;
+    });
+    container.innerHTML = html;
+    // attach add-to-cart events
+    document.querySelectorAll(`#${containerId} .add-to-cart`).forEach(btn => {
+      btn.addEventListener('click', (e) => { e.stopPropagation(); const prodId = parseInt(btn.getAttribute('data-id')); addToCart(prodId); });
+    });
+    // attach card click for details (entire card except button region double handling but safe)
+    document.querySelectorAll(`#${containerId} .card`).forEach(card => {
+      card.addEventListener('click', (e) => {
+        if(e.target.classList && e.target.classList.contains('add-to-cart')) return;
+        const prodId = parseInt(card.getAttribute('data-prod-id'));
+        if(prodId) openProductDetail(prodId);
+      });
+    });
+  }
+
+  function renderFeatured() { renderProductsGrid('featuredGrid', products.filter(p => p.featured)); }
+  function renderAllProducts() { renderProductsGrid('allProductsGrid', products); }
+  function renderCategoriesPage() {
+    const container = document.getElementById('categoriesGrid');
+    let html = '';
+    categories.forEach(cat => {
+      html += `<div class="card filter-cat-card" data-cat="${cat.name}"><i class="${cat.icon} fa-3x" style="color:#f5a623;"></i><h3>${cat.name}</h3><p>${cat.desc}</p><button class="btn viewCatBtn" style="background:#1f6e8c; color:white;">View Products</button></div>`;
+    });
+    container.innerHTML = html;
+    document.querySelectorAll('.filter-cat-card').forEach(card => {
+      card.addEventListener('click', (e) => {
+        if(e.target.classList && e.target.classList.contains('viewCatBtn')) {}
+        const category = card.getAttribute('data-cat');
+        const filtered = products.filter(p => p.category === category);
+        navigateTo('products');
+        setTimeout(() => {
+          renderProductsGrid('allProductsGrid', filtered);
+          const title = document.querySelector('#products-page .section-title');
+          title.innerHTML = `📁 ${category} Products <span style="font-size:0.8rem; cursor:pointer; margin-left:1rem;" id="resetFilter">(Show all)</span>`;
+          const resetBtn = document.getElementById('resetFilter');
+          if(resetBtn) resetBtn.onclick = () => { renderAllProducts(); title.innerHTML = `📦 Complete Industrial Catalog`; };
+        }, 20);
+      });
+    });
+  }
+
+  // Navigation
+  function navigateTo(pageId) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active-page'));
+    document.getElementById(`${pageId}-page`).classList.add('active-page');
+    document.querySelectorAll('.nav-links li').forEach(li => { li.classList.remove('active-nav'); if(li.getAttribute('data-page') === pageId) li.classList.add('active-nav'); });
+    if(pageId === 'home') renderFeatured();
+    if(pageId === 'products') renderAllProducts();
+    if(pageId === 'categories') renderCategoriesPage();
+    if(pageId === 'contact') document.getElementById('contactFeedback').innerHTML = '';
+  }
+
+  // Event binding
+  document.querySelectorAll('.nav-links li').forEach(li => li.addEventListener('click', () => navigateTo(li.getAttribute('data-page'))));
+  document.getElementById('homeExploreBtn')?.addEventListener('click', () => navigateTo('products'));
+  document.getElementById('cartIcon')?.addEventListener('click', openCartSidebar);
+  document.getElementById('closeCartBtn')?.addEventListener('click', closeCartSidebar);
+  document.getElementById('closeDetailBtn')?.addEventListener('click', closeDetailModal);
+  document.getElementById('detailModal')?.addEventListener('click', (e) => { if(e.target === document.getElementById('detailModal')) closeDetailModal(); });
+  document.getElementById('checkoutBtn')?.addEventListener('click', () => { if(cart.length===0) alert('Cart is empty.'); else { alert(`Quote ready! Total $${cart.reduce((s,i)=>s+(i.price*i.quantity),0).toFixed(2)}. Our team will contact you.`); closeCartSidebar(); } });
+  document.getElementById('contactForm')?.addEventListener('submit', (e) => { e.preventDefault(); const fb = document.getElementById('contactFeedback'); fb.innerHTML = '<span style="color:#27ae60;">✅ Inquiry sent! Expert reply within 12h.</span>'; document.getElementById('contactForm').reset(); setTimeout(()=>fb.innerHTML='',4000); });
+  loadCart();
+  renderFeatured(); renderAllProducts(); renderCategoriesPage();
+  navigateTo('home');
+</script>
+</body>
+</html>
